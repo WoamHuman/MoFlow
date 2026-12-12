@@ -6,6 +6,12 @@
 - 作者博客：<https://blog.baicat.me>
 - 版本：2.9.11（后台皮肤同号；基于 BooAdmin 1.3.8 改写）
 
+<p align="center">
+<img src="docs/screenshots/home.jpg" width="230" alt="前台首页">
+<img src="docs/screenshots/admin-dashboard.jpg" width="230" alt="后台仪表盘">
+<img src="docs/screenshots/admin-editor.jpg" width="230" alt="后台撰写页">
+</p>
+
 ## 包含什么
 
 | 目录 | 内容 | 是否必需 |
