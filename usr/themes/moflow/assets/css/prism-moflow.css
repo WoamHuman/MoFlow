@@ -1,0 +1,113 @@
+/* =========================================================
+ * Prism 1.29 · MoFlow 配色
+ * 两种主题的代码块都是暗底（浅色 #242019 / 深色 #191714），
+ * 所以一套 token 配色共用，不跟随 data-scheme 切换。
+ * 底色、圆角、字号、行高仍由 md.css 的 .md pre / .md pre code 负责，
+ * 这里只管 token 颜色，不碰布局。
+ * ========================================================= */
+
+/* 撞名兜底：style.css 里 .comment 是评论区（display:flex + padding:16px 0），
+   Prism 的 .token.comment 会连带吃下这些布局属性 —— 注释行被撑成整块、缩进全丢。
+   token 一律拉回行内，这套表只负责颜色。 */
+.md pre .token {
+  display: inline;
+  float: none;
+  position: static;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  border: 0;
+  background: none;
+}
+
+/* 注释：暖灰、斜体 —— 最退后的一层 */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #8b8172;
+  font-style: italic;
+}
+
+/* 标点与运算符：离正文墨色只差一档，保证代码还能整块读 */
+.token.punctuation {
+  color: #9c9384;
+}
+
+/* 标签、属性名、常量：朱砂 */
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #e0765a;
+}
+
+/* 数字与布尔：金石 */
+.token.boolean,
+.token.number {
+  color: #dfae6b;
+}
+
+/* 字符串一族：苔绿（低饱和，避免整屏变花） */
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #a9b878;
+}
+
+/* 运算符 / URL / CSS 里的字符串：回落到中性 */
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #c6bba7;
+}
+
+/* 关键字与 @规则：朱砂压深一档，和标签区分开 */
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #d8654a;
+}
+
+/* 函数名与类名：唯一的冷色，只出现在标识符上 */
+.token.function,
+.token.class-name {
+  color: #96a8b4;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #e0a15a;
+}
+
+.token.important,
+.token.bold {
+  font-weight: 700;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+/* Prism 会把续行符折成伪元素，别让它继承正文字号 */
+.md pre code .token.tab:not(:empty)::before,
+.md pre code .token.cr::before,
+.md pre code .token.lf::before {
+  color: rgba(222, 216, 205, .28);
+}
+
+/* 选中高亮在暗底上要够清楚 */
+.md pre code ::selection {
+  background: rgba(200, 66, 44, .32);
+}

@@ -1,0 +1,209 @@
+/* =========================================================
+ * MoFlow 正文 Markdown 排版 2.0
+ * 深色编辑部：暖白正文、衬线标题、朱砂细节
+ * ========================================================= */
+.md {
+  font-size: clamp(16.5px, 1.35vw, 18px);
+  line-height: 1.9;
+  color: var(--prose);
+  overflow-wrap: break-word;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-autospace: normal;
+  letter-spacing: .01em;
+}
+.md > *:first-child { margin-top: 0; }
+.md > *:last-child { margin-bottom: 0; }
+
+.md p { margin: 0 0 1.35em; }
+.md > p:first-child { color: var(--fg); }
+
+/* 标题：衬线 + 朱砂点 */
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6 {
+  position: relative;
+  margin: 2.8em 0 1em;
+  color: var(--fg);
+  line-height: 1.45;
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+.md h1 {
+  font-family: var(--font-serif);
+  font-size: 2em;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+/* roysgen 的招牌：h2 收缩到文字宽度，底下垫一层 10px 淡色高亮块 */
+.md h2 {
+  font-family: var(--font-serif);
+  font-size: 1.6em;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 4px;
+  box-shadow: 0 -.42em 0 0 var(--accent-soft) inset;
+}
+.md h3 {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: var(--fg);
+}
+.md h3::before {
+  content: "—";
+  margin-right: .5em;
+  color: var(--accent);
+  font-weight: 400;
+}
+.md h4 { font-size: 1.02em; font-weight: 700; }
+.md h5, .md h6 {
+  font-family: var(--font-mono);
+  font-size: .8em;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+/* roysgen 正文链接：6px 淡色高亮条，悬停长涨到 10px */
+.md a:not(.no-style) {
+  color: var(--accent-hi);
+  text-decoration: none;
+  box-shadow: 0 -.33em 0 0 var(--accent-soft) inset;
+  transition: box-shadow var(--t-fast), color var(--t-fast);
+}
+.md a:not(.no-style):is(:hover, :focus-visible) { box-shadow: 0 -.55em 0 0 var(--accent-soft) inset; }
+
+.md strong { color: var(--fg); font-weight: 700; }
+.md em { font-style: italic; color: var(--fg-2); }
+.md del { color: var(--fg-3); }
+
+/* 引用：淡底圆角块 + 朱砂竖线 */
+.md blockquote {
+  margin: 1.8em 0;
+  padding: .8em 1.2em;
+  border-left: 3px solid var(--accent);
+  background: var(--hover-wash);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  color: var(--prose);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: .97em;
+}
+.md blockquote p:last-child { margin-bottom: 0; }
+.md blockquote strong { color: var(--fg); }
+
+/* 行内代码 */
+.md code {
+  padding: .15em .45em;
+  margin-inline: 1px;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  border: 0;
+  font-family: var(--font-mono);
+  font-size: .85em;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* 代码块：两种主题都保持暗底，形成阅读锚点 */
+.md pre {
+  position: relative;
+  margin: 1.7em 0;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #121110;
+  border: 1px solid rgba(255, 255, 255, .08);
+  overflow-x: auto;
+  box-shadow: 0 4px 16px -4px rgba(0,0,0,.2);
+}
+[data-scheme="light"] .md pre { background: #242019; }
+[data-scheme="dark"] .md pre { background: #191714; }
+.md pre code {
+  margin: 0; padding: 0;
+  background: none; border: none;
+  color: #ded8cd;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  white-space: pre;
+}
+
+/* 列表 */
+.md ul, .md ol { margin: 0 0 1.35em; padding-left: 1.5em; }
+.md li { margin-bottom: .5em; }
+.md li::marker { color: var(--fg-3); font-weight: 700; }
+.md ul ul, .md ol ol, .md ul ol, .md ol ul { margin: .3em 0 .1em; }
+.md li > p { margin-bottom: .4em; }
+
+/* 分隔线：居中短朱砂线 */
+.md hr {
+  width: 48px;
+  margin: 3em auto;
+  border: none;
+  height: 2.5px;
+  background: var(--accent);
+  border-radius: 2px;
+  opacity: .8;
+}
+
+/* 图片 */
+.md img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 75vh;
+  margin: 1.6em auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+.md img:hover { box-shadow: var(--shadow-card); }
+.md figure { margin: 1.6em 0; }
+.md figcaption {
+  margin-top: .7em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: .04em;
+  color: var(--fg-3);
+  text-align: center;
+}
+
+/* 表格：纯细线 */
+.md table {
+  width: 100%;
+  margin: 1.7em 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: var(--fs-sm);
+}
+.md th, .md td {
+  padding: .7em 1em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.md th {
+  border-bottom: 1px solid var(--line-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.md td { color: var(--fg-2); }
+.md tbody tr { transition: background var(--t-fast); }
+.md tbody tr:hover { background: var(--bg-soft); }
+.md tbody tr:nth-child(even) { background: var(--hover-wash); }
+
+/* 媒体兜底 */
+.md iframe { max-width: 100%; border-radius: var(--radius); }
+.md audio, .md video { width: 100%; border-radius: var(--radius); }
+.md kbd {
+  padding: .1em .45em;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  font-family: var(--font-mono);
+  font-size: .8em;
+}
