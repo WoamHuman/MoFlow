@@ -10,7 +10,7 @@
 
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 
-define('MOFLOW_VERSION', '2.9.13');
+define('MOFLOW_VERSION', '2.9.14');
 
 /* -----------------------------------------------------------
  * 后台主题设置
