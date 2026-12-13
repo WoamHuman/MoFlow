@@ -8,7 +8,7 @@ ob_start();
 ?>
 <div class="feed-meta">
   <?php foreach (moflow_categories($this, 1) as $cat): ?>
-  <a class="meta-cat" href="<?php echo $cat['permalink']; ?>"><span class="meta-hash">#</span><?php echo htmlspecialchars($cat['name']); ?></a>
+  <a class="meta-cat" href="<?php echo $cat['permalink']; ?>"><span class="meta-hash" aria-hidden="true">#</span><?php echo htmlspecialchars($cat['name']); ?></a>
   <span class="meta-sep" aria-hidden="true">·</span>
   <?php endforeach; ?>
   <time class="meta-item" datetime="<?php $this->date('c'); ?>"><?php $this->date('Y.m.d'); ?></time>

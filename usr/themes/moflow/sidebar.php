@@ -56,7 +56,7 @@ $stats = moflow_site_stats();
     </h3>
     <div class="side-tags">
       <?php while ($tags->next()): ?>
-      <a class="side-tag" href="<?php $tags->permalink(); ?>">#<?php $tags->name(); ?></a>
+      <a class="side-tag" href="<?php $tags->permalink(); ?>"><span class="tag-hash" aria-hidden="true">#</span><?php $tags->name(); ?></a>
       <?php endwhile; ?>
     </div>
   </section>

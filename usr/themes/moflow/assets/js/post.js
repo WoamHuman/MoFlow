@@ -366,8 +366,39 @@
       }
     }
 
-    /* 代码块复制按钮：包一层 wrapper，按钮挂在 wrapper 上——
-       absolute 定位基准从 pre 挪走后，pre 横向滚动按钮不再滚出视野 */
+    /* 连续图片成组：>=2 张相邻的纯图片段落收进 .img-group（两列/三列网格），
+       单图仍走原来的满宽；灯箱的图集在打开时整篇扫，包不包都不影响切换顺序。 */
+    (function groupImages() {
+      function isImgOnly(n) {
+        if (n.tagName === 'IMG') return true;
+        if (n.tagName !== 'P') return false;
+        if (n.querySelectorAll('img').length !== 1) return false;
+        return n.textContent.replace(/\s/g, '') === '';
+      }
+      function pickImg(n) { return n.tagName === 'IMG' ? n : n.querySelector('img'); }
+      var kids = Array.prototype.slice.call(content.children);
+      var i = 0;
+      while (i < kids.length) {
+        if (!isImgOnly(kids[i])) { i++; continue; }
+        var run = [kids[i]], j = i + 1;
+        while (j < kids.length && isImgOnly(kids[j])) { run.push(kids[j]); j++; }
+        if (run.length >= 2) {
+          var fig = doc.createElement('figure');
+          fig.className = 'img-group';
+          /* 列数只认 2 / 3 两档，4 张以上一律按三列排 */
+          fig.setAttribute('data-count', String(run.length >= 3 ? 3 : 2));
+          content.insertBefore(fig, run[0]);
+          run.forEach(function (n) {
+            fig.appendChild(pickImg(n));
+            if (n !== fig && n.parentNode) n.parentNode.removeChild(n);
+          });
+        }
+        i = j;
+      }
+    })();
+
+    /* 代码块：外壳 + 顶部栏（左语言、右复制）+ pre。
+       按钮挂在栏里，不再浮在首行上，pre 横向滚动也带不走 */
     content.querySelectorAll('pre').forEach(function (pre) {
       if (pre.dataset.moflowCopy) return;
       pre.dataset.moflowCopy = '1';
@@ -375,6 +406,9 @@
       wrap.className = 'code-block';
       pre.parentNode.insertBefore(wrap, pre);
       wrap.appendChild(pre);
+      var head = doc.createElement('div');
+      head.className = 'code-head';
+      wrap.insertBefore(head, pre);
       var codeEl = pre.querySelector('code');
       var langMatch = codeEl && (codeEl.className || '').match(/(?:^|\s)(?:language|lang)-([a-z0-9_+-]+)/i);
       /* 没写语言的围栏块：Prism 只认 code[class*=language-*]，它们不会被分词（文本原色、
@@ -384,7 +418,7 @@
       langTag.className = 'code-lang';
       langTag.setAttribute('aria-hidden', 'true');
       langTag.textContent = langMatch ? langMatch[1] : 'TEXT';
-      wrap.appendChild(langTag);
+      head.appendChild(langTag);
       /* 复制反馈：按钮本身换配色 + 文案，另配一条 role=status 的读屏播报 */
       var status = doc.createElement('span');
       status.className = 'code-status';
@@ -434,7 +468,7 @@
           done(fallback());
         }
       });
-      wrap.appendChild(btn);
+      head.appendChild(btn);
 
       /* 长代码默认折叠：只裁「显示高度」（pre 的 max-height），复制仍取完整
          code.innerText，不受折叠影响；折叠后按钮固定在右下角。 */

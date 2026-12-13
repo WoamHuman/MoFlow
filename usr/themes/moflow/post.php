@@ -9,7 +9,7 @@ $brandPlain = trim(strip_tags(strval($opt->brandName))) ?: strval($opt->title);
   <header class="post-head">
     <p class="post-kicker anim-head" style="--d:0ms">
       <?php foreach (moflow_categories($this, 1) as $cat): ?>
-      <a class="meta-cat" href="<?php echo $cat['permalink']; ?>"><span class="meta-hash">#</span><?php echo htmlspecialchars($cat['name']); ?></a>
+      <a class="meta-cat" href="<?php echo $cat['permalink']; ?>"><span class="meta-hash" aria-hidden="true">#</span><?php echo htmlspecialchars($cat['name']); ?></a>
       <?php endforeach; ?>
       <span class="meta-sep" aria-hidden="true">/</span>
       <time datetime="<?php $this->date('c'); ?>"><?php $this->date('Y.m.d'); ?></time>
@@ -39,7 +39,7 @@ $brandPlain = trim(strip_tags(strval($opt->brandName))) ?: strval($opt->title);
         <?php if (!empty($this->tags)): ?>
         <div class="post-tags">
           <?php foreach ($this->tags as $tag): ?>
-          <a class="post-tag" href="<?php echo $tag['permalink']; ?>">#<?php echo htmlspecialchars($tag['name']); ?></a>
+          <a class="post-tag" href="<?php echo $tag['permalink']; ?>"><span class="tag-hash" aria-hidden="true">#</span><?php echo htmlspecialchars($tag['name']); ?></a>
           <?php endforeach; ?>
         </div>
         <?php endif; ?>

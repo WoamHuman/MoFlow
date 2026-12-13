@@ -975,6 +975,9 @@ html.is-theming .topbar { transition: none; }
   transition: color var(--t-fast);
 }
 .meta-cat .meta-hash { color: var(--accent); transition: color var(--t-fast); }
+/* 井号是装饰：选中复制标签文字时不要把它带走 */
+.meta-hash,
+.tag-hash { -webkit-user-select: none; user-select: none; }
 .meta-cat:hover,
 .meta-cat:focus-visible,
 .meta-cat.is-active { color: var(--accent-hi); }
@@ -1088,16 +1091,16 @@ html.is-theming .topbar { transition: none; }
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: rgba(255, 255, 255, .92);
-  opacity: 0;
+  opacity: .6;
   cursor: pointer;
   transition: opacity .2s ease, background var(--t-fast), transform var(--t-fast);
 }
 .banner-prev { left: 12px; }
 .banner-next { right: 12px; }
 .banner:hover .banner-nav,
-.banner:focus-within .banner-nav { opacity: 1; }
+.banner:focus-within .banner-nav,
+.banner-nav:focus-visible { opacity: 1; }
 .banner-nav:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: translateY(-50%) scale(1.06); }
-@media (hover: none) { .banner-nav { display: none; } }
 /* 细条贴底，底轨用深色内阴影，保证亮色图上也有对比；当前项呈 Story 8s 进度填充 */
 .banner-bar {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
@@ -1325,7 +1328,7 @@ html.is-theming .topbar { transition: none; }
   white-space: normal;
   transition: color var(--t-fast);
 }
-.side-hot-link:hover { color: var(--fg); }
+.side-hot-link:hover { color: var(--accent); }
 .side-hot-views {
   flex-shrink: 0;
   font-family: var(--font-mono);
@@ -2050,45 +2053,64 @@ html.is-theming .topbar { transition: none; }
   color: var(--fg-3);
 }
 
-/* ---------- 代码复制 / 图片查看 ---------- */
-/* post.js 把 pre 包进 .code-block，按钮挂 wrapper 上：
-   基准脱离 pre 后横向滚动不再把按钮带出视野 */
-.code-block { position: relative; }
+/* ---------- 代码块 / 图片查看 ---------- */
+/* post.js 把 pre 包进 .code-block，顶部一条 34px 的栏：左语言、右复制。
+   外壳负责背景/描边/圆角，pre 只做滚动容器 —— 按钮不再浮在首行上，
+   pre 横向滚动也带不走按钮（2.9.17） */
+.code-block {
+  position: relative;
+  margin: 1.7em 0;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: var(--radius-lg);
+  background: #121110;
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, .2);
+  overflow: hidden;
+}
+[data-scheme="light"] .code-block { background: #242019; }
+[data-scheme="dark"] .code-block { background: #191714; }
+/* md.css 的 .md pre 带 margin/描边/底色，外壳接管后这些要交还给 pre 之外 */
+#postContent .code-block > pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.code-head {
+  display: flex; align-items: center; gap: 12px;
+  height: 34px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
 .code-lang {
-  position: absolute; top: 10px; right: 14px;
+  flex: 1 1 auto; min-width: 0;
   font-family: var(--font-mono);
   font-size: var(--fs-xs); letter-spacing: .08em;
   text-transform: uppercase;
-  color: rgba(222, 216, 205, .48);
-  pointer-events: none;
-  transition: opacity var(--t-fast);
+  color: rgba(222, 216, 205, .5);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.code-block:hover .code-lang,
-.code-block:focus-within .code-lang { opacity: 0; }
 .code-copy {
-  position: absolute; top: 10px; right: 10px;
-  padding: 4px 12px;
-  border: 1px solid var(--line-2);
+  flex: 0 0 auto;
+  min-width: 58px; min-height: 24px;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, .14);
   border-radius: var(--radius);
-  background: var(--bg-soft);
-  color: var(--fg-2);
+  background: rgba(255, 255, 255, .045);
+  color: rgba(222, 216, 205, .74);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  opacity: 0;
   cursor: pointer;
-  transition: opacity var(--t-fast), background var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 }
-.code-block:hover .code-copy,
-.code-copy:focus-visible { opacity: 1; }
-.code-copy:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.code-copy.is-copied { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); opacity: 1; }
+.code-copy:hover { background: rgba(255, 255, 255, .1); color: #f2ede4; border-color: rgba(255, 255, 255, .2); }
+.code-copy.is-copied { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 /* 失败态用虚线中性边，和成功的朱砂实底明确区分（不占用状态色） */
 .code-copy.is-failed {
   background: transparent;
-  border-color: var(--line-2);
+  border-color: rgba(255, 255, 255, .28);
   border-style: dashed;
-  color: var(--fg);
-  opacity: 1;
+  color: #f2ede4;
 }
 .code-copy:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
 /* 只给读屏的复制结果播报：按钮文字变化失焦后不一定被朗读 */
@@ -2099,7 +2121,7 @@ html.is-theming .topbar { transition: none; }
   white-space: nowrap;
 }
 
-/* 长代码折叠：默认只露 420px，右下角按钮展开/收起；复制始终取完整代码 */
+/* 长代码折叠：默认只露 420px，底部按钮展开/收起；复制始终取完整代码 */
 /* 底部留一行给按钮：padding 66px 让按钮落在留白里，不压住最后一行代码 */
 .code-block.is-collapsed pre {
   padding-bottom: 66px;
@@ -2126,7 +2148,7 @@ html.is-theming .topbar { transition: none; }
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 32px;
   padding: 4px 12px;
-  border: 1px solid var(--line-2);
+  border: 1px solid rgba(255, 255, 255, .16);
   border-radius: var(--radius);
   background: var(--bg-soft);
   color: var(--fg-2);
@@ -2139,9 +2161,10 @@ html.is-theming .topbar { transition: none; }
 .code-toggle:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
 .code-toggle svg { width: 12px; height: 12px; transition: transform .2s var(--ease-out); }
 .code-block.is-open .code-toggle svg { transform: rotate(180deg); }
+/* 触屏：栏与按钮都给足命中区（顶栏 40px，按钮 30px 高） */
 @media (hover: none) {
-  .code-copy { opacity: 1; }
-  .code-lang { display: none; }
+  .code-head { height: 40px; }
+  .code-copy { min-height: 30px; min-width: 64px; }
 }
 
 .lightbox {
@@ -2262,8 +2285,9 @@ html.is-theming .topbar { transition: none; }
   .drawer .player-play { width: 40px; height: 40px; flex-basis: 40px; }
   .drawer .player-skip { width: 38px; height: 38px; }
   .drawer .player-list-toggle { min-height: 36px; padding: 4px 8px; }
-  /* 复制按钮悬浮在代码上，44px 会遮两行代码，折中 36px */
-  .code-copy { min-height: 36px; padding: 4px 14px; }
+  /* 顶栏按钮：40px 栏内 30px 高，命中区够用又不撑高 */
+  .code-head { height: 40px; padding-left: 12px; }
+  .code-copy { min-height: 30px; padding: 3px 10px; }
   .banner {
     aspect-ratio: 21 / 9;
     max-height: none;

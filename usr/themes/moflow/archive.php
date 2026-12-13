@@ -13,7 +13,7 @@ elseif ($this->is('author')) $kicker = 'AUTHOR · ' . _t('作者');
   <p class="page-kicker"><span class="kicker-rule" aria-hidden="true"></span><?php echo $kicker; ?></p>
   <h1 class="page-title anim-head" style="--d:60ms"><?php $this->archiveTitle('', ''); ?></h1>
   <p class="page-desc anim-head" style="--d:140ms">
-    <?php if (!$this->is('search')): ?><span class="page-count"><?php printf(_t('共 %s 篇'), $this->getTotal()); ?></span><?php endif; ?>
+    <span class="page-count"><?php printf(_t('共 %s 篇'), $this->getTotal()); ?></span>
   </p>
 </header>
 
@@ -23,7 +23,7 @@ elseif ($this->is('author')) $kicker = 'AUTHOR · ' . _t('作者');
   <?php endwhile; ?>
 </div>
 <?php if ($i === 0): ?>
-<p class="feed-empty"><?php _e('这里还没有文章。'); ?></p>
+<p class="feed-empty"><?php echo $this->is('search') ? _t('没有找到相关文章，换个关键词试试。') : _t('这里还没有文章。'); ?></p>
 <?php endif; ?>
 
 <nav class="pagination" aria-label="<?php _e('分页导航'); ?>">

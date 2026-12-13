@@ -10,7 +10,7 @@
 
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 
-define('MOFLOW_VERSION', '2.9.16');
+define('MOFLOW_VERSION', '2.9.17');
 
 /* -----------------------------------------------------------
  * 后台主题设置
@@ -402,6 +402,10 @@ function moflow_excerpt($widget, $length = 96)
     $text = str_replace('<!--markdown-->', '', $text);
     $text = strip_tags($text);
     $text = html_entity_decode($text, ENT_QUOTES, 'UTF-8');
+    /* 解码后才出现的注释：核心 ___excerpt() 用 explode('<!--more-->') 切摘要，
+       而 Markdown 已把注释转义成 &lt;!--more--&gt;，切不到；strip_tags 也认不出转义形式。
+       这里必须再清一遍，否则列表里会漏出 <!--more--> 原文（2.9.17） */
+    $text = preg_replace('/<!--.*?-->/s', ' ', $text);
     $text = preg_replace('/!\[[^\]]*\]\([^)]*\)/u', '', $text);
     $text = preg_replace('/\[([^\]]*)\]\([^)]*\)/u', '$1', $text);
     $text = preg_replace('/^\s*#{1,6}\s*/mu', '', $text);
