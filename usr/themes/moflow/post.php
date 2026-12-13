@@ -9,7 +9,7 @@ $brandPlain = trim(strip_tags(strval($opt->brandName))) ?: strval($opt->title);
   <header class="post-head">
     <p class="post-kicker anim-head" style="--d:0ms">
       <?php foreach (moflow_categories($this, 1) as $cat): ?>
-      <a class="meta-cat" href="<?php echo $cat['permalink']; ?>">#<?php echo htmlspecialchars($cat['name']); ?></a>
+      <a class="meta-cat" href="<?php echo $cat['permalink']; ?>"><span class="meta-hash">#</span><?php echo htmlspecialchars($cat['name']); ?></a>
       <?php endforeach; ?>
       <span class="meta-sep" aria-hidden="true">/</span>
       <time datetime="<?php $this->date('c'); ?>"><?php $this->date('Y.m.d'); ?></time>

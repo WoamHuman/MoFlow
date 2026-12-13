@@ -970,13 +970,17 @@ html.is-theming .topbar { transition: none; }
   font-size: 1.04em;
   font-weight: 600;
   letter-spacing: .05em;
-  /* 默认即强调色：信息流每条的分类是全站唯一常亮的重音，hover 再深一阶 */
-  color: var(--accent);
+  /* 分类名中性，只有 # 常亮强调色：整列不铺朱砂，又不至于全灰 */
+  color: var(--fg-2);
   transition: color var(--t-fast);
 }
+.meta-cat .meta-hash { color: var(--accent); transition: color var(--t-fast); }
 .meta-cat:hover,
 .meta-cat:focus-visible,
 .meta-cat.is-active { color: var(--accent-hi); }
+.meta-cat:hover .meta-hash,
+.meta-cat:focus-visible .meta-hash,
+.meta-cat.is-active .meta-hash { color: var(--accent-hi); }
 .meta-cat:focus-visible { outline-offset: 1px; }
 .meta-sep { opacity: .8; }
 .meta-item { color: var(--fg-3); }
