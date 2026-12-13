@@ -124,8 +124,12 @@ admin/               →   <站点>/admin/                 # 可选，整目录�
 
 ## 许可与致谢
 
-整体按 **GPL-3.0** 分发，全文见 [LICENSE](LICENSE)。
+**前台主题**（`usr/themes/moflow/`）按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 分发，全文见 [LICENSE](LICENSE)：可以复制、修改、再分发，需署名原作者与仓库链接、注明改动，并沿用同一许可；不得用于商业目的。
 
-后台皮肤基于 [little-gt/BooAdmin](https://github.com/little-gt/BooAdmin) 1.3.8 改写（上游同为 GPL-3.0），保留署名与许可。`admin/common.php` 中的 `BOOADMIN_VERSION` 保留上游版本号作为合并基线，界面显示的是 `MOFLOW_ADMIN_VERSION`。
+**后台皮肤**（`admin/`）基于 [little-gt/BooAdmin](https://github.com/little-gt/BooAdmin) 1.3.8 改写。上游是 **GPL-3.0**，衍生作品须保持同一许可，所以 `admin/` 仍按 GPL-3.0 分发（全文见 [`admin/LICENSE`](admin/LICENSE)），不受上面的非商业限制。只想要后台皮肤的话，用 [MoFlow-Admin](https://github.com/WoamHuman/MoFlow-Admin)。
+
+主题内置的第三方组件保持各自许可：Prism.js（MIT）、jQuery（MIT）、DOMPurify（Apache-2.0 / MPL-2.0），版权头保留在原文件内。
+
+`admin/common.php` 中的 `BOOADMIN_VERSION` 保留上游版本号作为合并基线，界面显示的是 `MOFLOW_ADMIN_VERSION`。
 
 逐条改动与实测数据见 [CHANGELOG.md](CHANGELOG.md)，前台主题的模板与设置项说明见 [`usr/themes/moflow/README.md`](usr/themes/moflow/README.md)。

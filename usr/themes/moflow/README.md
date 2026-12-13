@@ -1,4 +1,4 @@
-# MoFlow 墨流 2.9.11
+# MoFlow 墨流 2.9.14
 
 Typecho 博客主题：**三段式编辑部 × 深浅双主题**。
 
@@ -137,3 +137,9 @@ moflow/
     ├── js/post.js      文章页交互（TOC/复制/lightbox）
     └── vendor/prism/   Prism 1.29 core + components（自托管语法高亮）
 ```
+
+## 许可
+
+前台主题按 [CC BY-NC 4.0](../../../LICENSE) 分发：署名原作者与仓库链接，不得用于商业目的，修改后再分发需注明改动并沿用同一许可。
+
+后台皮肤 `admin/` 为 BooAdmin 1.3.8 衍生，仍按 GPL-3.0 分发，见仓库根的 [`admin/LICENSE`](../../../admin/LICENSE)。
