@@ -3706,7 +3706,8 @@ main.write-screen .moflow-editor-shell {
  *      滚动只发生在框内；overscroll-behavior 挡掉滚到边界后传给页面的那一段。
  *      抓手 .resize 在桌面上仍可拖，拖过之后高度交由用户。
  */
-#text {
+#text,
+#wmd-preview {
   overflow-y: auto !important;
   overscroll-behavior: contain;
 }
@@ -3784,7 +3785,9 @@ body.moflow-zen #wmd-editarea {
 }
 /* 全屏里高度由 flex 链决定：shell → editor-container → #text 逐层 flex:1，
    长文在框内滚（之前是 height:auto + overflow:hidden，超出部分直接看不到）。 */
-body.moflow-zen .editor-container {
+/* :not(.wmd-hidetab) —— 切到「预览」时编辑区带着 .wmd-hidetab（display:none），
+   这里的 display:flex 特异性更高，会把隐藏覆盖掉，导致预览下面还露着编辑框 */
+body.moflow-zen .editor-container:not(.wmd-hidetab) {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;

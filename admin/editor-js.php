@@ -65,22 +65,29 @@
             }
 
             // 用户拖过抓手：尊重他定下的高度
+            var height = 0;
+
             if (userHeight) {
-                ta.style.height = userHeight + 'px';
-                return;
+                height = userHeight;
+            } else if (!narrow.matches) {
+                height = DESKTOP_HEIGHT;
+            } else {
+                // 文档坐标（rect.top + 页内滚动量），不随页面滚动变化：
+                // 页面停在顶部时，框底正好贴视口底边
+                var docTop = ta.getBoundingClientRect().top + window.pageYOffset;
+                var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+                height = Math.max(MIN_HEIGHT, Math.round(vh - docTop - 16));
             }
 
-            if (!narrow.matches) {
-                ta.style.height = DESKTOP_HEIGHT + 'px';
-                return;
+            ta.style.height = height + 'px';
+
+            // 预览区跟正文同高：预览长文在框内滚，而不是把页面拉成几千 px
+            var prev = document.getElementById('wmd-preview');
+
+            if (prev) {
+                prev.style.height = height + 'px';
             }
-
-            // 文档坐标（rect.top + 页内滚动量），不随页面滚动变化：
-            // 页面停在顶部时，框底正好贴视口底边
-            var docTop = ta.getBoundingClientRect().top + window.pageYOffset;
-            var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-
-            ta.style.height = Math.max(MIN_HEIGHT, Math.round(vh - docTop - 16)) + 'px';
         }
 
         if (typeof narrow.addEventListener === 'function') {
@@ -212,6 +219,11 @@
                 // 全屏里高度由 CSS 接管（min-height 铺满），先把内联高度清掉
                 ta.style.height = '';
                 ta.style.overflowY = '';
+                var pv = document.getElementById('wmd-preview');
+
+                if (pv) {
+                    pv.style.height = '';
+                }
                 if (typeof ta.focus === 'function') {
                     ta.focus();
                 }
@@ -1057,9 +1069,14 @@ $(document).ready(function () {
             adjustToolbarHeight();
 
             if (isPreview) {
-                // 非全屏下清除内联高度，交回样式表控制
-                if (!isFullScreen) {
-                    preview.css('height', '');
+                // 预览区跟正文同高（长文在预览里滚）；全屏与 zen 里由 CSS flex 接管
+                if (!isFullScreen && !document.body.classList.contains('moflow-zen')) {
+                    // 切到预览时正文已被隐藏，offsetHeight 是 0；内联高度还在，优先用它
+                    var h = parseFloat(textarea[0].style.height) || textarea[0].offsetHeight;
+
+                    if (h > 0) {
+                        preview[0].style.height = h + 'px';
+                    }
                 }
 
                 // 渲染 LaTeX 公式并同步滚动
