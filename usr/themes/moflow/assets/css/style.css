@@ -2096,6 +2096,10 @@ html.is-theming .topbar { transition: none; }
 }
 
 /* 长代码折叠：默认只露 420px，右下角按钮展开/收起；复制始终取完整代码 */
+/* 底部留一行给按钮：padding 66px 让按钮落在留白里，不压住最后一行代码 */
+.code-block.is-collapsed pre {
+  padding-bottom: 66px;
+}
 .code-block.is-collapsed:not(.is-open) pre {
   max-height: 420px;
   overflow-y: hidden;
@@ -2105,14 +2109,15 @@ html.is-theming .topbar { transition: none; }
   display: block;
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  height: 64px;
+  /* 上 64px 把裁切处柔化成底色，再 66px 实底色盖住溢出内容，给按钮留一行空白 */
+  height: 130px;
   border-radius: 0 0 14px 14px;
-  background: linear-gradient(180deg, rgba(36, 32, 25, 0), var(--code-bg));
+  background: linear-gradient(180deg, rgba(36, 32, 25, 0) 0, var(--code-bg) 64px, var(--code-bg) 100%);
   pointer-events: none;
 }
 .code-toggle {
   position: absolute;
-  right: 10px; bottom: 10px;
+  right: 10px; bottom: 14px;
   z-index: 2;
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 32px;
