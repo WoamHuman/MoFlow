@@ -6,7 +6,16 @@ Typecho 主题，外加一套同风格的后台皮肤。米纸底、墨色字、
 
 **[在线演示](https://demo.baicat.me)** · [更新记录](CHANGELOG.md) · [只要后台皮肤 → MoFlow-Admin](https://github.com/WoamHuman/MoFlow-Admin)
 
-![首页 · 桌面浅色](docs/screenshots/home-light-desktop.jpg)
+<p>
+  <a href="docs/preview-light.md"><img src="docs/assets/btn-light.svg" alt="浅色展示"></a>
+  <a href="docs/preview-dark.md"><img src="docs/assets/btn-dark.svg" alt="深色展示"></a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark-desktop.jpg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/home-light-desktop.jpg">
+  <img alt="MoFlow 首页，随系统深浅色切换" src="docs/screenshots/home-light-desktop.jpg">
+</picture>
 
 ## 前台
 
