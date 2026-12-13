@@ -1,79 +1,101 @@
 # MoFlow 墨流
 
-一个 Typecho 主题：奶油纸面、墨色文字、朱砂强调，信息流式首页；另附一套同语言的**后台皮肤**，把 Typecho 原生后台换成与前台一致的纸墨体系，并重做了编辑器与列表交互。
+Typecho 主题，外加一套同风格的后台皮肤。米纸底、墨色字、一点朱砂。
 
-- 演示站：<https://demo.baicat.me>
-- 作者博客：<https://blog.baicat.me>
-- 版本：2.9.11（后台皮肤同号；基于 BooAdmin 1.3.8 改写）
+前台是信息流：文章、图、音乐都放在时间线上。后台把撰写页、列表和仪表盘重做了一遍——Typecho 原生后台还是桌面时代的布局，在手机上写一篇文章很费劲，这套皮肤主要解决这件事。
+
+**[在线演示](https://demo.baicat.me)** · [更新记录](CHANGELOG.md) · [只要后台皮肤 → MoFlow-Admin](https://github.com/WoamHuman/MoFlow-Admin)
+
+![首页 · 桌面浅色](docs/screenshots/home-light-desktop.jpg)
+
+## 前台
+
+- 桌面三栏：导航 / 信息流 / 侧栏；窄屏收成抽屉，播放器悬浮在右下，不遮正文。
+- 信息流自动取正文首图做缩略图，连续多图成组，没有图就排成纯文字卡片。
+- 文章页：章节导航点、图片灯箱、代码高亮加复制按钮、嵌套引用。
+- 深浅两套配色，跟随系统，可手动切换。
+- 侧栏自带热门文章、最新评论、标签云；另有服务器探针页、社交链接和简易播放器。
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/home-dark-desktop.jpg" alt="深色首页"></td>
+    <td><img src="docs/screenshots/article-code-desktop.jpg" alt="文章页代码排版"></td>
+  </tr>
+  <tr>
+    <td align="center">深色首页</td>
+    <td align="center">文章页：代码高亮与复制按钮</td>
+  </tr>
+</table>
+
+## 后台
+
+撰写页是花功夫最多的地方：工具栏固定在顶部，正文随内容自动增高，也可以拖右下角的抓手定一个舒服的高度——拖出来的高度在切换预览、进出全屏之后都保留。
+
+![后台撰写页](docs/screenshots/admin-editor-desktop.jpg)
+
+**zen 全屏写作**：`Ctrl+J`，或工具栏最右一格。进入后只剩工具栏和正文，`Esc` 逐层退出（先关弹层，再退全屏）。
+
+![zen 全屏写作](docs/screenshots/admin-zen-desktop.jpg)
+
+其余部分：
+
+- 仪表盘：文章、评论、待审、分类四张卡片，内容趋势柱状图与分布环图（ECharts）。
+- 文章列表：标题、分类、评论数徽章，窄屏下不出现横向滚动。
+- 撰写 / 预览同页切换；标签页不再自动抢焦点；评论页邮箱、IP 直接显示，不打码。
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/admin-dashboard-desktop.jpg" alt="后台仪表盘"></td>
+    <td><img src="docs/screenshots/admin-posts-desktop.jpg" alt="文章列表"></td>
+  </tr>
+  <tr>
+    <td align="center">仪表盘</td>
+    <td align="center">文章列表</td>
+  </tr>
+</table>
+
+手机上的前后台：
 
 <p align="center">
-<img src="docs/screenshots/home.jpg" width="230" alt="前台首页">
-<img src="docs/screenshots/admin-dashboard.jpg" width="230" alt="后台仪表盘">
-<img src="docs/screenshots/admin-editor.jpg" width="230" alt="后台撰写页">
+  <img src="docs/screenshots/home-mobile.jpg" width="240" alt="手机首页">
+  <img src="docs/screenshots/admin-editor-mobile.jpg" width="240" alt="手机撰写页">
 </p>
-
-## 包含什么
-
-| 目录 | 内容 | 是否必需 |
-| --- | --- | --- |
-| `usr/themes/moflow/` | 前台主题 | 是 |
-| `admin/` | 后台皮肤（整目录替换 Typecho 的 `admin/`） | 否，可只用主题 |
-
-后台皮肤单独发在 [MoFlow-Admin](https://github.com/WoamHuman/MoFlow-Admin)，那个仓库只包含 `admin/`，适合已经装了主题、只想换后台的情况。
 
 ## 安装
 
-先备份：线上 `admin/`、`usr/themes/moflow/` 与数据库各留一份。
+先把线上的 `admin/`、`usr/themes/moflow/` 和数据库各备份一份。
 
-1. **主题**：把 `usr/themes/moflow` 放到站点 `usr/themes/moflow`，后台 → 外观 → 启用 MoFlow。
-2. **后台皮肤（可选）**：把站点原来的 `admin` 改名为 `admin.orig`，再把本仓库的 `admin` 放进去。
-   皮肤是**整目录替换**，只适配 Typecho 1.3.0；升级 Typecho 核心后需要重新合并，不要直接覆盖。
-3. 后台 → 设置 → 基本设置，把站点地址改成真实域名。
-4. 后台 → 外观 → 设置，配置 logo、头像、头图、歌单、社交链接等。
+```
+usr/themes/moflow/   →   <站点>/usr/themes/moflow/     # 必需
+admin/               →   <站点>/admin/                 # 可选，整目录替换
+```
 
-## 环境与依赖
+1. 主题：复制 `usr/themes/moflow`，后台 → 外观 → 启用 MoFlow。
+2. 后台皮肤（可选）：把站点原有的 `admin` 改名为 `admin.orig`，再放入本仓库的 `admin`。
+   皮肤是**整目录替换**，按 Typecho **1.3.0** 适配；升级 Typecho 核心后需要重新合并，不要直接覆盖。
+3. 后台 → 外观 → 设置：logo、头像、头图、歌单、社交链接。
+4. 后台 → 设置 → 基本设置：确认站点地址是真实域名。
 
-- Typecho 1.3.0（皮肤）；主题本身兼容 1.2 / 1.3
-- PHP 8.1 以上，MySQL 或 SQLite
-- 浏览器：Chrome / Edge 105+、Safari 15.4+（设置页对齐用了 `:has()`，更老的 WebView 只是有 4px 偏移）
-- 外部资源（仅后台皮肤）：
-  - Font Awesome 7.2.0、ECharts 5.5.0 —— `cdn.garfieldtom.cool`
-  - KaTeX 0.16.38 —— `cdn.jsdelivr.net`
-  - Google Fonts（Inter / Noto Sans SC / JetBrains Mono / Cascadia Code）—— `fonts.googleapis.com`
-  - 前台主题不依赖外部 CDN（代码高亮自带 Prism 1.29）
-- 服务器访问不到上面几个域名时：把资源下到本地，替换 `admin/header.php`（Font Awesome、ECharts、字体）与 `admin/editor-js.php`、`admin/preview.php`（KaTeX）里的地址前缀即可，逻辑不变。
+只想要后台皮肤的话，用 [MoFlow-Admin](https://github.com/WoamHuman/MoFlow-Admin)，那个仓库只有 `admin/`。
 
-## 相比上游 BooAdmin 1.3.8 改了什么
+## 运行环境
 
-- **全屏统一到 zen**：隐藏两个原生全屏按钮，zen 开关占工具栏第 14 格，`Ctrl+J` 改接 zen，`Esc` 顺序为「弹层 → zen → 上游全屏兜底」。原来两套全屏机制能同时激活、进了出不来。
-- **编辑器**：操作条吸顶、正文随内容增高、抓手可拖拽且拖出的高度在输入与进出全屏后保留。
-- **列表**：计数徽章改为纯数字；标签页不抢焦点；评论页邮箱/IP 去掉打码虚线；卡片勾选框对齐。
-- **配色**：浅/深强调色对比度过 AA（浅色 5.54 / 5.64 / 4.81，深色 5.06 / 5.00）；补齐深色 loader 图。
-- **品牌**：页脚、登录页、关于弹层共用 `admin/common.php` 里的常量；去掉上游捐助入口。
-- **前台**：分页字号字重、320 窄屏站名截断、深色强调色同步。
-
-逐条改动与实测数据见 [CHANGELOG.md](CHANGELOG.md)；前台的版式、交互与目录结构见 [`usr/themes/moflow/README.md`](usr/themes/moflow/README.md)。
+- Typecho 1.2 / 1.3（后台皮肤按 1.3.0 适配），PHP 8.1+，MySQL 或 SQLite。
+- 前台不依赖外部 CDN，代码高亮用自带的 Prism 1.29。
+- 后台用到公共 CDN：Font Awesome、ECharts、Google Fonts，以及 KaTeX（公式渲染）。服务器访问不到这些域名时，把资源下载到本地，替换 `admin/header.php`、`admin/editor-js.php`、`admin/preview.php` 里的地址前缀即可。
+- 浏览器：Chrome / Edge 105+、Safari 15.4+（设置页对齐用了 `:has()`）。
 
 ## 已知限制
 
-- 后台皮肤是整目录替换，跟随 Typecho 核心升级需要手工合并；不保证兼容 1.3.0 以外的版本。
+- 后台皮肤跟随 Typecho 核心升级需要手工合并，不保证兼容 1.3.0 以外的版本。
 - Safari 与微信 WebView 未做实机测试。
-- 横屏 844×390、200% 缩放只覆盖了仪表盘；管理评论/用户与部分设置页的 390 溢出未逐页取证。
-- zen 按钮靠轮询挂载到工具栏；若第三方插件重建编辑器按钮行，按钮可能消失（刷新恢复）。
-- 「分类页不显示分类描述」是刻意规避 Typecho 1.3 + PHP 8.2 下的 TypeError，不是漏做。
 - 浏览量基于文章自定义字段 `views`，同一 cookie 当天去重，不是精确 UV。
+- 「分类页不显示分类描述」是刻意规避 Typecho 1.3 + PHP 8.2 下的 TypeError，不是漏做。
 
 ## 许可与致谢
 
 整体按 **GPL-3.0** 分发，全文见 [LICENSE](LICENSE)。
 
-后台皮肤基于 [little-gt/BooAdmin](https://github.com/little-gt/BooAdmin) 1.3.8 改写（上游为 GPL-3.0）。视觉体系、移动端布局、编辑器交互与列表组件做了较大调整，但仍属衍生作品，保留同一许可与上游署名。`admin/common.php` 里 `BOOADMIN_VERSION` 保留上游版本号作为合并基线，界面显示用 `MOFLOW_ADMIN_VERSION`。
+后台皮肤基于 [little-gt/BooAdmin](https://github.com/little-gt/BooAdmin) 1.3.8 改写（上游同为 GPL-3.0），保留署名与许可。`admin/common.php` 中的 `BOOADMIN_VERSION` 保留上游版本号作为合并基线，界面显示的是 `MOFLOW_ADMIN_VERSION`。
 
-## 目录
-
-```
-admin/                  后台皮肤（替换站点 admin/）
-usr/themes/moflow/      前台主题
-LICENSE                 GPL-3.0
-CHANGELOG.md            改动记录
-```
+逐条改动与实测数据见 [CHANGELOG.md](CHANGELOG.md)，前台主题的模板与设置项说明见 [`usr/themes/moflow/README.md`](usr/themes/moflow/README.md)。
