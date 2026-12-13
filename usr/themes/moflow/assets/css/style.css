@@ -970,8 +970,8 @@ html.is-theming .topbar { transition: none; }
   font-size: 1.04em;
   font-weight: 600;
   letter-spacing: .05em;
-  /* 默认中性次级文字：整列信息流不再被朱砂铺满，只在悬停/当前状态回到朱砂 */
-  color: var(--fg-2);
+  /* 默认即强调色：信息流每条的分类是全站唯一常亮的重音，hover 再深一阶 */
+  color: var(--accent);
   transition: color var(--t-fast);
 }
 .meta-cat:hover,
