@@ -81,6 +81,9 @@
             }
 
             ta.style.height = height + 'px';
+            // 记一份在 dataset 里：切到预览后 textarea 已 display:none，
+            // 内联高度可能被清掉，回退时还有值可用
+            ta.dataset.fitHeight = String(height);
 
             // 预览区跟正文同高：预览长文在框内滚，而不是把页面拉成几千 px
             var prev = document.getElementById('wmd-preview');
@@ -1072,7 +1075,9 @@ $(document).ready(function () {
                 // 预览区跟正文同高（长文在预览里滚）；全屏与 zen 里由 CSS flex 接管
                 if (!isFullScreen && !document.body.classList.contains('moflow-zen')) {
                     // 切到预览时正文已被隐藏，offsetHeight 是 0；内联高度还在，优先用它
-                    var h = parseFloat(textarea[0].style.height) || textarea[0].offsetHeight;
+                    var h = parseFloat(textarea[0].style.height)
+                        || parseFloat(textarea[0].dataset.fitHeight)
+                        || textarea[0].offsetHeight;
 
                     if (h > 0) {
                         preview[0].style.height = h + 'px';

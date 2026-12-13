@@ -3711,6 +3711,24 @@ main.write-screen .moflow-editor-shell {
   overflow-y: auto !important;
   overscroll-behavior: contain;
 }
+/* 预览模式：图标行（B/I/…）只是 visibility:hidden，仍占两行高度，
+   预览正文上方会空出一大块，tab 看起来像浮在正文上。折起来。 */
+#wmd-button-row.wmd-visualhide {
+  display: none !important;
+}
+/* tab 与预览之间留一点距离，避免边缘贴着 */
+#wmd-button-bar .wmd-edittab {
+  position: relative;
+  z-index: 2;
+}
+/* 工具栏自带 margin-bottom:-7px（上游为了贴紧编辑区），预览模式下它会
+   把 #wmd-preview 提上来压住 tab 那一行的下沿。这里归零并留 8px 间距。 */
+#wmd-button-bar {
+  margin-bottom: 0 !important;
+}
+#wmd-preview {
+  margin-top: 8px !important;
+}
 @media (max-width: 767px) {
   #text {
     -webkit-overflow-scrolling: touch;
