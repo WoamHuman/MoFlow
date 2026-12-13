@@ -6,6 +6,8 @@ Typecho 主题，外加一套同风格的后台皮肤。米纸底、墨色字、
 
 **[在线演示（免费鸡可能会慢一点）](https://demo.baicat.me)** · [更新记录](CHANGELOG.md) · [只要后台皮肤 → MoFlow-Admin](https://github.com/WoamHuman/MoFlow-Admin)
 
+<sub>展示页里的截图可能落后于当前版本，实际界面以演示站为准。</sub>
+
 <p>
   <a href="docs/preview-light.md"><img src="docs/assets/btn-light.svg" alt="浅色展示"></a>
   <a href="docs/preview-dark.md"><img src="docs/assets/btn-dark.svg" alt="深色展示"></a>
