@@ -4,7 +4,7 @@ Typecho 主题，外加一套同风格的后台皮肤。米纸底、墨色字、
 
 前台是信息流：文章、图自然排版。后台把撰写页、列表和仪表盘重做了一遍——Typecho 原生后台还是桌面时代的布局，在手机上适配不足。
 
-**[在线演示](https://demo.baicat.me)** · [更新记录](CHANGELOG.md) · [只要后台皮肤 → MoFlow-Admin](https://github.com/WoamHuman/MoFlow-Admin)
+**[在线演示（免费鸡可能会慢一点）](https://demo.baicat.me)** · [更新记录](CHANGELOG.md) · [只要后台皮肤 → MoFlow-Admin](https://github.com/WoamHuman/MoFlow-Admin)
 
 <p>
   <a href="docs/preview-light.md"><img src="docs/assets/btn-light.svg" alt="浅色展示"></a>
