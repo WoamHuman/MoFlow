@@ -155,9 +155,13 @@
   margin: 1.6em auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  transition: box-shadow .3s ease, transform .3s ease;
+  /* 深色下默认压一档亮度（--img-dim 由 style.css 按主题给出，浅色为 1）；
+     过渡里带上 filter，切换主题/悬停都是淡变，不会闪一下 */
+  filter: var(--img-dim, brightness(1));
+  transition: box-shadow .3s ease, transform .3s ease, filter .3s ease;
 }
 .md img:hover { box-shadow: var(--shadow-card); }
+[data-scheme="dark"] .md img:hover { filter: brightness(1); }
 .md figure { margin: 1.6em 0; }
 .md figcaption {
   margin-top: .7em;

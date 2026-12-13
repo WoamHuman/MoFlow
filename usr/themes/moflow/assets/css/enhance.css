@@ -332,6 +332,57 @@ html:is(.is-wiping, .no-reveal) :is(.feed-thumb img, .feed-gallery-item img) {
   transform: scale(1.25);
   box-shadow: 0 0 0 2.5px var(--accent-soft);
 }
+/* 当前章节除了实心 + 光晕，再向右伸一小段朱砂刻度：滚动时一眼能定位「我读到哪」 */
+.line-toc-dot.is-active::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 5px);
+  top: 50%;
+  width: 9px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  transform: translateY(-50%);
+}
+.line-toc-dot.is-h3.is-active::after { width: 7px; }
+/* 键盘焦点：除放大 + 变朱砂，再给一圈外轮廓（轨道底色是纸面，朱砂环足够可辨） */
+.line-toc-dot:focus-visible {
+  outline: 2px solid var(--accent-hi);
+  outline-offset: 3px;
+}
+
+/* 单行章节标题气泡：悬停某颗刻度点时显示（此时整块目录面板让位，两块浮层不叠在一起） */
+.line-toc-tip {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 0;
+  z-index: 4;
+  max-width: 210px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-card);
+  color: var(--fg);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-4px, -50%);
+  transition: opacity .16s ease, transform .16s var(--ease-out);
+}
+.line-toc-tip.is-visible { opacity: 1; transform: translate(0, -50%); }
+/* 气泡在场时收起整块面板：两者都开在刻度点左侧，重叠会互相压字 */
+.line-toc.is-tip .line-toc-panel {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s;
+}
 
 /* 向左展开的毛玻璃目录面板 */
 .line-toc-panel {

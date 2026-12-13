@@ -28,6 +28,10 @@
   --line-2: rgba(28, 25, 22, .22);
   --line-ui: #91887b;
   --line-soft: rgba(28, 25, 22, .075);
+  /* 代码块底色（长代码折叠时的渐隐遮罩要同色，否则会露出一条浅色带） */
+  --code-bg: #242019;
+  /* 图片亮度档位：浅色不加滤镜 */
+  --img-dim: brightness(1);
   --accent: #a83220;
   --accent-hi: #8f2a1a;
   --accent-soft: rgba(200, 66, 44, .1);
@@ -68,8 +72,9 @@
   --bg: #151310;
   /* 页脚渐变末端：深色主题比纸面亮一档（暖光），浅色主题见上（2.8.10） */
   --foot-end: #2c251d;
-  --bg-soft: #1d1a16;
-  --bg-elev: #221f1a;
+  /* 深色层级只给控件与浮层：首页信息流始终靠留白分组，不加卡片底或分割线 */
+  --bg-soft: #211e19;
+  --bg-elev: #2a2621;
   --bg-blur: rgba(21, 19, 16, .89);
   --desk-glow-1: rgba(224, 82, 60, .07);
   --desk-glow-2: rgba(120, 140, 180, .035);
@@ -90,6 +95,9 @@
   /* 深色 accent 更亮，accent 底上的文字加深一档才过 AA（~4.8:1） */
   --accent-ink: #0c0908;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, .32), 0 12px 30px -14px rgba(0, 0, 0, .55);
+  --code-bg: #191714;
+  /* 深色下图片默认压一档亮度（0.92），悬停与灯箱恢复 1，避免大图在暗底上发灰发光 */
+  --img-dim: brightness(.92);
   --shadow-pop: 0 20px 54px -12px rgba(0, 0, 0, .62);
 
   color-scheme: dark;
@@ -297,6 +305,25 @@ html.is-theming :is(body, .rail, .main-col, .sidebar-column, .topbar, .footer, .
 .loader-bar {
   display: block; height: 100%; width: 0;
   background: var(--accent);
+}
+
+/* ---------- 文章阅读进度条（post.js 注入，仅文章页/独立页面） ----------
+ * 细 2px 朱砂，贴视口顶端；用 scaleX 而不是 width，滚动时只走合成层。
+ * 不做缓动（transition: none）：进度条要跟随滚动而不是追着滚动。 */
+.read-progress {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 1090;
+  pointer-events: none;
+  background: transparent;
+}
+.read-progress-bar {
+  display: block; height: 100%; width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: none;
+  will-change: transform;
 }
 
 /* ---------- 首屏转场（mtcacg：双层幕布 + 站名逐字） ---------- */
@@ -879,7 +906,7 @@ html.is-theming .topbar { transition: none; }
 .page-count { color: var(--fg-2); }
 .page-note::before { content: "/"; margin-right: 10px; opacity: .45; }
 
-/* ---------- 信息流（roysgen：卡片无分割线，单图 200×133 贴右贴底） ---------- */
+/* ---------- 信息流（无卡片、无分割线，单图 16:10 贴右贴底） ---------- */
 .feed { display: flex; flex-direction: column; }
 .feed-item {
   display: grid;
@@ -943,10 +970,14 @@ html.is-theming .topbar { transition: none; }
   font-size: 1.04em;
   font-weight: 600;
   letter-spacing: .05em;
-  color: var(--accent);
+  /* 默认中性次级文字：整列信息流不再被朱砂铺满，只在悬停/当前状态回到朱砂 */
+  color: var(--fg-2);
   transition: color var(--t-fast);
 }
-.meta-cat:hover { color: var(--accent-hi); }
+.meta-cat:hover,
+.meta-cat:focus-visible,
+.meta-cat.is-active { color: var(--accent-hi); }
+.meta-cat:focus-visible { outline-offset: 1px; }
 .meta-sep { opacity: .8; }
 .meta-item { color: var(--fg-3); }
 .meta-extra { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; }
@@ -961,7 +992,8 @@ html.is-theming .topbar { transition: none; }
   grid-area: thumb;
   display: block;
   width: 200px;
-  aspect-ratio: 3 / 2;
+  /* 统一主比例 16:10：单图与多图网格同比例，信息流图片节奏一致 */
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   flex: 0 0 auto;
   background: var(--bg-soft);
@@ -973,7 +1005,9 @@ html.is-theming .topbar { transition: none; }
   display: block;
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform 1s var(--ease-out);
+  /* filter 与 transform 同时过渡：亮度值是渐变的，不会出现「加/摘滤镜」的硬切闪烁 */
+  transition: transform 1s var(--ease-out), filter .3s ease;
+  filter: var(--img-dim, brightness(1));
 }
 .feed-item:hover .feed-thumb img { transform: scale(1.03); }
 
@@ -988,7 +1022,8 @@ html.is-theming .topbar { transition: none; }
 .feed-gallery-item {
   position: relative;
   display: block;
-  aspect-ratio: 3 / 2;
+  /* 与单图缩略图同比例同高：三列/两列都按 16:10 排，行高天然对齐 */
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--bg-soft);
   border: 1px solid var(--line);
@@ -1008,9 +1043,12 @@ html.is-theming .topbar { transition: none; }
 .feed-gallery-item img {
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform 1s var(--ease-out);
+  transition: transform 1s var(--ease-out), filter .3s ease;
+  filter: var(--img-dim, brightness(1));
 }
 .feed-gallery-item:hover img { transform: scale(1.02); }
+/* 深色：悬停图片时回到全亮度（灯箱里的图不带滤镜，所以点击查看即恢复） */
+[data-scheme="dark"] .feed-item:hover :is(.feed-thumb, .feed-gallery-item) img { filter: brightness(1); }
 
 /* ---------- 首页头图（roysgen：24:9 淡入轮播 + 底部细条段指示器） ---------- */
 .banner {
@@ -2040,6 +2078,58 @@ html.is-theming .topbar { transition: none; }
 .code-copy:focus-visible { opacity: 1; }
 .code-copy:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .code-copy.is-copied { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); opacity: 1; }
+/* 失败态用虚线中性边，和成功的朱砂实底明确区分（不占用状态色） */
+.code-copy.is-failed {
+  background: transparent;
+  border-color: var(--line-2);
+  border-style: dashed;
+  color: var(--fg);
+  opacity: 1;
+}
+.code-copy:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+/* 只给读屏的复制结果播报：按钮文字变化失焦后不一定被朗读 */
+.code-status {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 长代码折叠：默认只露 420px，右下角按钮展开/收起；复制始终取完整代码 */
+.code-block.is-collapsed:not(.is-open) pre {
+  max-height: 420px;
+  overflow-y: hidden;
+}
+.code-fade { display: none; }
+.code-block.is-collapsed:not(.is-open) .code-fade {
+  display: block;
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 64px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, rgba(36, 32, 25, 0), var(--code-bg));
+  pointer-events: none;
+}
+.code-toggle {
+  position: absolute;
+  right: 10px; bottom: 10px;
+  z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+.code-toggle:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.code-toggle:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+.code-toggle svg { width: 12px; height: 12px; transition: transform .2s var(--ease-out); }
+.code-block.is-open .code-toggle svg { transform: rotate(180deg); }
 @media (hover: none) {
   .code-copy { opacity: 1; }
   .code-lang { display: none; }
@@ -2079,6 +2169,35 @@ html.is-theming .topbar { transition: none; }
   transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
 }
 .lightbox-close:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* 灯箱左右切换：只在多图时出现；键盘 ← → 同样可用 */
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  background: rgba(21, 19, 16, .62);
+  color: rgba(237, 232, 223, .9);
+  font-family: var(--font-sans);
+  font-size: 22px; line-height: 1;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.lightbox-nav.is-prev { left: max(14px, env(safe-area-inset-left)); }
+.lightbox-nav.is-next { right: max(14px, env(safe-area-inset-right)); }
+.lightbox-nav:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.lightbox-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lightbox.is-single :is(.lightbox-nav, .lightbox-count) { display: none; }
+.lightbox-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs); letter-spacing: .08em;
+  color: rgba(237, 232, 223, .6);
+}
+@media (max-width: 720px) {
+  .lightbox-nav { width: 38px; height: 38px; font-size: 19px; }
+}
 .lightbox-cap {
   max-width: 78vw;
   font-family: var(--font-mono);
