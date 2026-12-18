@@ -91,12 +91,20 @@
     mask.setAttribute('aria-label', '图片查看');
     mask.innerHTML =
       '<button type="button" class="lightbox-close" aria-label="关闭图片">×</button>' +
-      '<button type="button" class="lightbox-nav is-prev" aria-label="上一张">‹</button>' +
-      '<button type="button" class="lightbox-nav is-next" aria-label="下一张">›</button>' +
+      '<button type="button" class="lightbox-nav is-prev" aria-label="上一张">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' +
+      '</button>' +
+      '<button type="button" class="lightbox-nav is-next" aria-label="下一张">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>' +
+      '</button>' +
       '<img alt="" tabindex="-1">' +
       '<div class="lightbox-cap" aria-live="polite"></div>' +
       '<div class="lightbox-count" aria-hidden="true"></div>';
     maskImg = mask.querySelector('img');
+    maskImg.addEventListener('load', syncLightboxNav);
+    window.addEventListener('resize', function () {
+      if (mask && mask.classList.contains('is-open')) syncLightboxNav();
+    });
     maskCap = mask.querySelector('.lightbox-cap');
     maskCount = mask.querySelector('.lightbox-count');
     doc.body.appendChild(mask);
@@ -131,6 +139,17 @@
       openLightbox(img);
     });
   }
+  /* 左右按钮的纵向位置对齐图片中心：灯箱是 flex 居中整组（图 + 标题 + 计数），
+     视口 50% 会比图片中线低一截。image 的 load 与窗口变化时重算。 */
+  function syncLightboxNav() {
+    if (!mask || !maskImg) return;
+    var r = maskImg.getBoundingClientRect();
+    if (!r || !r.height) return;
+    var top = Math.round(r.top + r.height / 2) + 'px';
+    var navs = mask.querySelectorAll('.lightbox-nav');
+    for (var i = 0; i < navs.length; i++) navs[i].style.top = top;
+  }
+
   function paintLightbox() {
     var img = lbList[lbIndex];
     if (!img) return;
@@ -142,6 +161,7 @@
     if (maskCap) maskCap.textContent = capText;
     if (maskCount) maskCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
     mask.classList.toggle('is-single', lbList.length < 2);
+    syncLightboxNav();
   }
 
   function stepLightbox(dir) {

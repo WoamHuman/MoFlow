@@ -44,16 +44,16 @@ $topTags = moflow_nav_tags($this, 2, array_column($topCats, 'name'));
 <?php if ($opt->faviconUrl): ?>
 <link rel="icon" href="<?php echo htmlspecialchars(strval($opt->faviconUrl), ENT_QUOTES, 'UTF-8'); ?>">
 <?php else: ?>
-<link rel="icon" type="image/png" sizes="32x32" href="<?php echo $themeUrl; ?>/assets/img/favicon-32.png?v=<?php echo MOFLOW_VERSION; ?>">
-<link rel="icon" type="image/png" sizes="192x192" href="<?php echo $themeUrl; ?>/assets/img/favicon.png?v=<?php echo MOFLOW_VERSION; ?>">
-<link rel="apple-touch-icon" sizes="180x180" href="<?php echo $themeUrl; ?>/assets/img/apple-touch-icon.png?v=<?php echo MOFLOW_VERSION; ?>">
+<link rel="icon" type="image/png" sizes="32x32" href="<?php echo $themeUrl; ?>/assets/img/favicon-32.png?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/img/favicon-32.png'); ?>">
+<link rel="icon" type="image/png" sizes="192x192" href="<?php echo $themeUrl; ?>/assets/img/favicon.png?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/img/favicon.png'); ?>">
+<link rel="apple-touch-icon" sizes="180x180" href="<?php echo $themeUrl; ?>/assets/img/apple-touch-icon.png?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/img/apple-touch-icon.png'); ?>">
 <?php endif; ?>
 <?php $this->header('generator=&template=&pingback=&xmlrpc=&rss1='); ?>
-<link rel="stylesheet" href="<?php echo $themeUrl; ?>/assets/css/style.css?v=<?php echo MOFLOW_VERSION; ?>">
-<link rel="stylesheet" href="<?php echo $themeUrl; ?>/assets/css/md.css?v=<?php echo MOFLOW_VERSION; ?>">
-<link rel="stylesheet" href="<?php echo $themeUrl; ?>/assets/css/enhance.css?v=<?php echo MOFLOW_VERSION; ?>">
+<link rel="stylesheet" href="<?php echo $themeUrl; ?>/assets/css/style.css?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/css/style.css'); ?>">
+<link rel="stylesheet" href="<?php echo $themeUrl; ?>/assets/css/md.css?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/css/md.css'); ?>">
+<link rel="stylesheet" href="<?php echo $themeUrl; ?>/assets/css/enhance.css?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/css/enhance.css'); ?>">
 <!-- 代码高亮 token 配色（Prism 本体只在文章页由 footer.php 加载） -->
-<link rel="stylesheet" href="<?php echo $themeUrl; ?>/assets/css/prism-moflow.css?v=<?php echo MOFLOW_VERSION; ?>">
+<link rel="stylesheet" href="<?php echo $themeUrl; ?>/assets/css/prism-moflow.css?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/css/prism-moflow.css'); ?>">
 <script>
 (function () {
     var d = document.documentElement;

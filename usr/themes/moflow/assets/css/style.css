@@ -2201,25 +2201,37 @@ html.is-theming .topbar { transition: none; }
   transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
 }
 .lightbox-close:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-/* 灯箱左右切换：只在多图时出现；键盘 ← → 同样可用 */
+/* 灯箱左右切换：只在多图时出现；键盘 ← → 同样可用。
+   居中以图片为准：JS 量出 img 的中心写进 inline top（视口 50% 会比图片低，
+   因为图下面还有标题与计数两块把整组往上顶），这里的 50% 只是兜底。 */
 .lightbox-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 44px; height: 44px;
+  width: 52px; height: 52px;
   display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .22);
   border-radius: 50%;
-  background: rgba(21, 19, 16, .62);
-  color: rgba(237, 232, 223, .9);
-  font-family: var(--font-sans);
-  font-size: 22px; line-height: 1;
+  background: rgba(21, 19, 16, .55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(237, 232, 223, .94);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
   cursor: pointer;
-  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast),
+    box-shadow var(--t-fast), transform var(--t-fast);
 }
+.lightbox-nav svg { display: block; width: 22px; height: 22px; }
 .lightbox-nav.is-prev { left: max(14px, env(safe-area-inset-left)); }
 .lightbox-nav.is-next { right: max(14px, env(safe-area-inset-right)); }
-.lightbox-nav:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.lightbox-nav:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  transform: translateY(-50%) scale(1.06);
+}
+.lightbox-nav:active { transform: translateY(-50%) scale(.95); }
 .lightbox-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .lightbox.is-single :is(.lightbox-nav, .lightbox-count) { display: none; }
 .lightbox-count {
@@ -2228,7 +2240,8 @@ html.is-theming .topbar { transition: none; }
   color: rgba(237, 232, 223, .6);
 }
 @media (max-width: 720px) {
-  .lightbox-nav { width: 38px; height: 38px; font-size: 19px; }
+  .lightbox-nav { width: 44px; height: 44px; }
+  .lightbox-nav svg { width: 20px; height: 20px; }
 }
 .lightbox-cap {
   max-width: 78vw;

@@ -48,26 +48,26 @@ $isSingle = $this->is('post') || $this->is('page');
   <svg class="to-top-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V6M6 12l6-6 6 6"/></svg>
 </button>
 
-<script src="<?php echo $themeUrl; ?>/assets/js/app.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/js/app.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/js/app.js'); ?>" defer></script>
 <?php if ($isSingle): ?>
 <!-- TOC/复制/lightbox 只在文章与独立页面用到，列表页不加载 -->
 <!-- 代码高亮：自托管 Prism（core 自带 markup/css/clike/js），按需加别的语言。
      defer 保证顺序：core → markup-templating → php → 其余。post.js 里会再调一次 highlightAll()，
      兼顾 pjax 换页（模块可重入）与首屏自动高亮。typescript 依赖 core 里的 javascript。 -->
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/prism.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-markup-templating.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-php.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-bash.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-json.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-python.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-sql.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-typescript.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-go.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-rust.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-yaml.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-diff.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-markdown.min.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
-<script src="<?php echo $themeUrl; ?>/assets/js/post.js?v=<?php echo MOFLOW_VERSION; ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/prism.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/prism.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-markup-templating.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-markup-templating.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-php.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-php.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-bash.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-bash.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-json.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-json.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-python.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-python.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-sql.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-sql.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-typescript.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-typescript.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-go.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-go.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-rust.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-rust.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-yaml.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-yaml.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-diff.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-diff.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/vendor/prism/components/prism-markdown.min.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/vendor/prism/components/prism-markdown.min.js'); ?>" defer></script>
+<script src="<?php echo $themeUrl; ?>/assets/js/post.js?v=<?php echo MOFLOW_VERSION, '-', @filemtime(__DIR__ . '/assets/js/post.js'); ?>" defer></script>
 <?php endif; ?>
 <?php if ($opt->customFoot): echo $opt->customFoot . "\n"; endif; ?>
 <?php $this->footer(); ?>
